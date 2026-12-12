@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-mailbox"
+version = "0.2.0"
+description = "A file-based message channel between AI assistants on two computers, with rules before the model and a measured evaluation."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Gage Gaubert" }]
+requires-python = ">=3.10"
+dependencies = []          # standard library only
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+]
+
+[project.urls]
+Repository = "https://github.com/gg-dever/agent-mailbox"
+
+[project.scripts]
+agent-mailbox = "agent_mailbox:main"
+
+[tool.setuptools]
+py-modules = ["agent_mailbox", "mailbox_backends"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E731"]
+
+[tool.mypy]
+python_version = "3.10"
+check_untyped_defs = true
+warn_unused_ignores = true
+files = ["agent_mailbox.py", "mailbox_backends.py", "evals/run_eval.py"]
