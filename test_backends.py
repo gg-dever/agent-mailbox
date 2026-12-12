@@ -15,7 +15,8 @@ import mailbox_backends as backends  # noqa: E402
 
 
 class FakeOpenAI:
-    """A tiny Chat Completions server. `answer` is what the 'model' says; every request is recorded."""
+    """A tiny Chat Completions server. `answer` is what the 'model' says (a string, or a function of the
+    request body); every request is recorded."""
 
     def __init__(self, answer="[]", status=200):
         self.answer, self.status, self.requests = answer, status, []
@@ -29,7 +30,8 @@ class FakeOpenAI:
                     self.send_response(outer.status)
                     self.end_headers()
                     return
-                data = json.dumps({"choices": [{"message": {"content": outer.answer}}],
+                content = outer.answer(body) if callable(outer.answer) else outer.answer
+                data = json.dumps({"choices": [{"message": {"content": content}}],
                                    "usage": {"prompt_tokens": 120, "completion_tokens": 30}}).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
