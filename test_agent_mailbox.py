@@ -1,5 +1,12 @@
 """Tests for agent_mailbox.py. Run: python3 -m unittest -v"""
-import importlib, json, os, stat, sys, tempfile, time, unittest
+import importlib
+import json
+import os
+import stat
+import sys
+import tempfile
+import time
+import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
