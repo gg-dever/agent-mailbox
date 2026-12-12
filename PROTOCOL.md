@@ -27,7 +27,9 @@ The message in plain words.
 | `to` is someone else | ignored | no |
 | `kind: fyi`, or an empty `reply` | logged, notification | no |
 | `needs_human: true` | handed to a person (notification) | no |
-| `hop` ≥ 3 | thread stopped, person notified | no |
+| `hop` ≥ 3, or this side already sent 3 automatic replies in the thread | thread stopped, person notified | no |
+| a symlink, or not a regular file | ignored | no |
+| larger than 200 KB | not read; person notified | no |
 | changed less than 30 s ago | left for the next run (still syncing) | no |
 | anything else | batched for the model | yes, once per batch |
 
